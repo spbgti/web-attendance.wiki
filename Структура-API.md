@@ -18,10 +18,13 @@
 
 | URL  | Метод | Input | Output |
 | --- | --- | --- | --- |
-| `/visits/<int:visit_id>`| GET  | visit_id: int | *Успешный запрос* `200` ```{"status": "OK", "visit": "<Visit>"}``` *Данные отсутствуют в базе* `404` ```{"status": "Visit not found"}``` |
+| `/visits/<int:visit_id>`| GET  | visit_id: int | *Успешный запрос* `200` ```{"status": "OK", "visit": "<Visit>"}```|
+|  |  |  | *Данные отсутствуют в базе* `404` ```{"status": "Visit not found"}``` |
 | `/visits` | GET | --- | все Visit в базе данных |
-| `/visits/student/<int:student_id>/date/<pair_date>` | GET | student_id: int, pair_date: str | Данные о посещении 4 пар или ошибка |
-| `/visits/student/<int:student_id>/week/<week_start>` | GET | student_id: int, week_start: str | Данные о посещении в 7 дней, начиная с переданного включительно, или ошибка|
+| `/visits/student/<int:student_id>/date/<pair_date>` | GET | student_id: int, pair_date: str | *Успешный запрос* `200` ```{"status": "OK", "visit": ["<Visit>"]}``` |
+| `/visits/student/<int:student_id>/week/<week_start>` | GET | student_id: int, week_start: str | *Успешный запрос* `200` ```{"status": "OK", "visit": "{'student': student_id, 'date': pair_date.strftime('%Y.%m.%d'), 'pairs': pair_visits}"}```|
+|  |  |  | *Не существующий студент* `404` ```{"status": "Student not found"}``` |
+|  |  |  | *Неверный формат даты* `400` ```{"status": "Invalid date format, try YYYY.MM.DD"}``` |
 | `/visits` | POST | Visit | Если успешно, возвращает Visit, иначе - ошибку |
 | `/visits/<int:visit_id>` | PUT | visit_id: int, Visit | Если успешно, возвращает новый Visit, иначе - ошибку |
 | `/visits/<int:visit_id>` | DELETE | visit_id: int | Сообщает о удалении или возвращает ошибку |
