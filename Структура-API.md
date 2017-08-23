@@ -1,16 +1,34 @@
+### Student
+
+| Поле | Тип данных | Описание |
+| ------------- | ------------- | ------------- |
+| id | int | Уникальный идентификатор объекта |
+| name | str | Имя |
+| group_number | str | Группа |
+
+### Visit
+
+| Поле | Тип данных | Описание |
+| ------------- | ------------- | ------------- |
+| id | int | Уникальный идентификатор объекта |
+| date | date | Дата посещения |
+| pair_num | int | Номер пары от 1 до 4 |
+| student_id | int | идентификатор связанный с id объекта Student |
+
+
 | URL  | Метод | Input | Output |
 | --- | --- | --- | --- |
-| `/visits/<int:visit_id>`| GET  | visit_id: int | если объект найден, возвращает его json-представление, если не найден - возвращает ошибку |
-| `/visits` | GET | --- | возвращает массив json-представлений каждого объекта |
-| `/visits/student/<int:student_id>/date/<pair_date>` | GET | student_id: int, pair_date: str | если объект найден, возвращает его json-представление с данными о посещении 4 пар, если не найден - возвращает ошибку |
-| `/visits/student/<int:student_id>/week/<week_start>` | GET | student_id: int, week_start: str | если объект найден, возвращает json-представление с данными о посещении в 7 дней, начиная с переданного включительно, если не найден - возвращает ошибку |
-| `/visits` | POST | json-данные | если успешно, возвращает json-представление созданного Visit,  иначе - ошибку |
-| `/visits/<int:visit_id>` | PUT | visit_id: int, json-данные | если успешно, возвращает json-представление измененного Visit,  иначе - ошибку |
-| `/visits/<int:visit_id>` | DELETE | visit_id: int | если объект найден, сообщает о его удалении, иначе возвращает ошибку |
+| `/visits/<int:visit_id>`| GET  | visit_id: int | Visit или ошибка |
+| `/visits` | GET | --- | все Visit в базе данных |
+| `/visits/student/<int:student_id>/date/<pair_date>` | GET | student_id: int, pair_date: str | Данные о посещении 4 пар или ошибка |
+| `/visits/student/<int:student_id>/week/<week_start>` | GET | student_id: int, week_start: str | Данные о посещении в 7 дней, начиная с переданного включительно, или ошибка|
+| `/visits` | POST | Visit | Если успешно, возвращает Visit, иначе - ошибку |
+| `/visits/<int:visit_id>` | PUT | visit_id: int, Visit | Если успешно, возвращает новый Visit, иначе - ошибку |
+| `/visits/<int:visit_id>` | DELETE | visit_id: int | Сообщает о удалении или возвращает ошибку |
 ||
-| `/students` | GET | --- | возвращает массив json-представлений каждого объекта |
-| `/students/<int:student_id>` | GET | student_id: int | если объект найден, возвращает его json-представление, если не найден - возвращает ошибку |
-| `/students/group/<group_number>` | GET | group_number: str | если группа найдена возвращает массив из json-представлений о студентах, иначе - ошибку |
-| `/students` | POST | json-данные | если успешно, возвращает json-представление созданного Student,  иначе - ошибку |
-| `/students/<int:student_id>` | PUT | student_id: int, json-данные | если успешно, возвращает json-представление измененного Student,  иначе - ошибку |
-| `/student/<int:student_id>` | DELETE | student_id: int | если объект найден, сообщает о его удалении, иначе возвращает ошибку |
+| `/students` | GET | --- | Все Student в базе данных |
+| `/students/<int:student_id>` | GET | student_id: int | Student или ошибка |
+| `/students/group/<group_number>` | GET | group_number: str | Массив из Student |
+| `/students` | POST | Student | Eсли успешно, возвращает  Student,  иначе - ошибку |
+| `/students/<int:student_id>` | PUT | student_id: int, Student | если успешно, возвращает новый Student,  иначе - ошибку |
+| `/student/<int:student_id>` | DELETE | student_id: int | Сообщает об удалении или возвращает ошибку |
