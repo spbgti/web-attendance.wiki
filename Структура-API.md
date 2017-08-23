@@ -2,7 +2,7 @@
 
 | Поле | Тип данных | Описание |
 | ------------- | ------------- | ------------- |
-| id | int | Уникальный идентификатор объекта |
+| id | int | Уникальный идентификатор объекта (генерируется сервером) |
 | name | str | Имя |
 | group_number | str | Группа |
 
@@ -10,15 +10,15 @@
 
 | Поле | Тип данных | Описание |
 | ------------- | ------------- | ------------- |
-| id | int | Уникальный идентификатор объекта |
-| date | date | Дата посещения |
+| id | int | Уникальный идентификатор объекта (генерируется сервером) |
+| date | str | Дата посещения в формате 'YYYY.MM.DD' |
 | pair_num | int | Номер пары от 1 до 4 |
 | student_id | int | идентификатор связанный с id объекта Student |
 
 
 | URL  | Метод | Input | Output |
 | --- | --- | --- | --- |
-| `/visits/<int:visit_id>`| GET  | visit_id: int | Visit или ошибка |
+| `/visits/<int:visit_id>`| GET  | visit_id: int | *Успешный запрос* `200` ```{"status": "OK", "visit": "<Visit>"}``` *Данные отсутствуют в базе* `404` ```{"status": "Visit not found"}``` |
 | `/visits` | GET | --- | все Visit в базе данных |
 | `/visits/student/<int:student_id>/date/<pair_date>` | GET | student_id: int, pair_date: str | Данные о посещении 4 пар или ошибка |
 | `/visits/student/<int:student_id>/week/<week_start>` | GET | student_id: int, week_start: str | Данные о посещении в 7 дней, начиная с переданного включительно, или ошибка|
